@@ -1,0 +1,77 @@
+[build-system]
+requires = [
+    'hatchling >= 1',
+    'hatch-tryton',
+    'hatch-tryton-ar @ git+https://github.com/tryton-ar/hatch-tryton-ar.git'
+    ]
+build-backend = 'hatchling.build'
+
+[project]
+name = 'trytonar_sale_invoice_line_create_wizard'
+dynamic = ['version', 'dependencies', 'optional-dependencies', 'authors', 'readme']
+requires-python = '>=3.10'
+maintainers = [
+    {name = "tryton-ar", email = "info@tryton.org.ar"},
+    ]
+description = 'Tryton module for sale invoice line create wizard'
+license = 'GPL-3.0-or-later'
+license-files = ['LICENSE', 'COPYRIGHT']
+keywords = ["tryton", "sale", "invoice", "wizard", "lines"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Plugins",
+    "Framework :: Tryton",
+    "Topic :: Office/Business",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    ]
+
+[project.entry-points.'trytond.modules']
+sale_invoice_line_create_wizard = 'trytond.modules.sale_invoice_line_create_wizard'
+
+[project.urls]
+homepage = "https://github.com/tryton-ar/trytond-sale_invoice_line_create_wizard"
+documentation = "https://docs.tryton.org/"
+changelog = "https://github.com/tryton-ar/trytond-sale_invoice_line_create_wizard/blob/master/CHANGELOG"
+forum = "https://www.tryton.org/forum"
+issues = "https://github.com/tryton-ar/trytond-sale_invoice_line_create_wizard/issues"
+funding = "https://www.tryton.org/donate"
+
+[tool.hatch.build]
+include = [
+    '**/tryton.cfg',
+    '**/*.py',
+    '**/*.xml',
+    'view/**/*.xml',
+    'locale/**/*.po',
+    '**/*.fodt',
+    'icons/**/*.svg',
+    'tests/**/*.rst',
+    'tests/**/*.json',
+    'tests/**/*.csv',
+    'scripts/**/*',
+    ]
+exclude = ['doc']
+
+[tool.hatch.build.targets.wheel.sources]
+"" = "trytond/modules/sale_invoice_line_create_wizard"
+
+[tool.hatch.metadata.hooks.tryton]
+dependencies = []
+copyright = 'COPYRIGHT'
+readme = 'README.rst'
+
+[tool.hatch.metadata.hooks.tryton.prefixes]
+sale_invoice_line_standalone = 'nantic'
+sale_delivery_date = 'nantic'
+
+[tool.hatch.metadata.hooks.tryton-ar.repos]
+sale_invoice_line_standalone = 'NaN-tic/trytond-sale_invoice_line_standalone'
+sale_delivery_date = 'NaN-tic/trytond-sale_delivery_date'
+
+[tool.hatch.metadata.hooks.tryton-ar]
+
+[tool.hatch.metadata.hooks.tryton.tryton-optional-dependencies]
+test = ['proteus']
+
+[tool.hatch.metadata]
+allow-direct-references = true

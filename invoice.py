@@ -27,11 +27,11 @@ class CreateInvoices(Wizard):
     start = StateView('sale_invoice_line_create_wizard.create_invoices.start',
         'sale_invoice_line_create_wizard.create_invoices_start_view_form', [
             Button('Cancel', 'end', 'tryton-cancel'),
-            Button('OK', 'create_invoices', 'tryton-ok', True),
+            Button('OK', 'create_', 'tryton-ok', True),
             ])
-    create_invoices = StateAction('account_invoice.act_invoice_form')
+    create_ = StateAction('account_invoice.act_invoice_form')
 
-    def do_create_invoices(self, action):
+    def do_create_(self, action):
         pool = Pool()
         SaleLine = pool.get('sale.line')
         sale_lines = SaleLine.search([
