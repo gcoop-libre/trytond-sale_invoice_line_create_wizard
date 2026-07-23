@@ -61,7 +61,6 @@ class CreateInvoices(Wizard):
         grouping = [
             ('party', invoice_line.party),
             ('company', invoice_line.company),
-            ('agent', invoice_line.origin.sale.agent),
             ('currency', invoice_line.currency),
             ('type', invoice_line.invoice_type),
             ('invoice_date', invoice_line.origin.manual_delivery_date),
@@ -82,6 +81,13 @@ class CreateInvoices(Wizard):
             Paymode = None
         if Paymode and invoice_line.origin.sale.paymode:
             grouping.append(('paymode', invoice_line.origin.sale.paymode))
+
+        try:
+            Agent = pool.get('commision.agent')
+        except KeyError:
+            Agent = None
+        if Agent and invoice_line.origin.sale.agent:
+            grouping.append(('agent', invoice_line.origin.sale.agent))
 
         return grouping
 
