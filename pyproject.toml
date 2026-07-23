@@ -61,12 +61,14 @@ copyright = 'COPYRIGHT'
 readme = 'README.rst'
 
 [tool.hatch.metadata.hooks.tryton.prefixes]
-sale_invoice_line_standalone = 'nantic'
-sale_delivery_date = 'nantic'
+sale_invoice_line_standalone = 'trytonar'
+sale_delivery_date = 'trytonar'
 
 [tool.hatch.metadata.hooks.tryton-ar.repos]
-sale_invoice_line_standalone = 'NaN-tic/trytond-sale_invoice_line_standalone'
-sale_delivery_date = 'NaN-tic/trytond-sale_delivery_date'
+
+[tool.hatch.metadata.hooks.tryton-ar.external-repos]
+sale_delivery_date = 'gcoop-libre/trytond-sale_delivery_date'
+sale_invoice_line_standalone = 'gcoop-libre/trytond-sale_invoice_line_standalone'
 
 [tool.hatch.metadata.hooks.tryton-ar]
 
