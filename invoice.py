@@ -96,7 +96,7 @@ class CreateInvoices(Wizard):
         pool = Pool()
         Invoice = pool.get('account.invoice')
         values = dict(keys)
-        values['invoice_address'] = values['party'].address_get('invoice')
+        values['invoice_address'] = values['party'].address_get(type='invoice')
         invoice = Invoice(**values)
         invoice.on_change_type()
         return invoice
@@ -126,6 +126,6 @@ class CreateInvoices(Wizard):
                     invoice.set_pyafipws_billing_dates()
             invoices.append(invoice)
 
-        invoices = Invoice.create([x._save_values for x in invoices])
+        invoices = Invoice.create([x._save_values() for x in invoices])
         Invoice.update_taxes(invoices)
         return invoices
