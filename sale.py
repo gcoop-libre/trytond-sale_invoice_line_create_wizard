@@ -2,6 +2,7 @@
 # The COPYRIGHT file at the top level of this repository contains
 # the full copyright notices and license terms.
 
+from trytond.pool import Pool
 from trytond.model import fields
 from trytond.pool import PoolMeta
 from trytond.pyson import Eval
@@ -23,7 +24,12 @@ class SaleLine(metaclass=PoolMeta):
         return None
 
     def get_sale_agent(line, name):
-        if line.sale and line.sale.agent:
+        try:
+            Agent = Pool().get('commision.agent')
+        except KeyError:
+            Agent = None
+
+        if Agent and line.sale and line.sale.agent:
             return line.sale.agent.id
         return None
 
@@ -33,4 +39,9 @@ class SaleLine(metaclass=PoolMeta):
 
     @classmethod
     def search_sale_agent(self, name, domain):
-        return [('sale.agent',) + tuple(domain[1:])]
+        try:
+            Agent = Pool().get('commision.agent')
+            return [('sale.agent',) + tuple(domain[1:])]
+        except KeyError:
+            pass
+        return []
